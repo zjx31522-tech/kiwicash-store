@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>KIWICASH - Tienda Tecnológica</title>
+    <link rel="stylesheet" th:href="@{/css/shop.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="shop-header">
+        <nav class="nav-container">
+            <div class="logo">
+                <i class="fas fa-kiwi-bird"></i>
+                <span>KIWICASH</span>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="user-welcome">
+                    Hola, <span th:text="${session.user.firstName}"></span>
+                </div>
+                <button class="btn-cart" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <a href="/auth/logout" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="shop-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1>Tecnología de Vanguardia</h1>
+            <p>Descubre los mejores productos tecnológicos al mejor precio</p>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="categories">
+                <a th:href="@{/shop}" class="category-btn" th:classappend="${selectedCategory == null} ? 'active' : ''">
+                    Todos
+                </a>
+                <a th:each="category : ${categories}" 
+                   th:href="@{/shop/category/__${category}__}" 
+                   class="category-btn" 
+                   th:classappend="${selectedCategory == category} ? 'active' : ''"
+                   th:text="${category}">
+                </a>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="products-grid">
+                <div th:each="product : ${products}" class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 th:text="${product.name}">Product Name</h3>
+                        <p class="product-description" th:text="${product.description}">Product description</p>
+                        <div class="product-price" th:text="'S/ ' + ${#numbers.formatDecimal(product.price, 1, 2)}">S/ 0.00</div>
+                        <div class="product-stock" th:classappend="${product.stock == 0} ? 'out-of-stock' : 'in-stock'">
+                            [[${product.stock == 0 ? 'Agotado' : 'Stock: ' + product.stock}]]
+                        </div>
+                        <button class="btn-add-cart" 
+                                th:disabled="${product.stock == 0}"
+                                onclick="addToCart('[[${product.id}]]', '[[${product.name}]]', '[[${product.price}]]')">
+                            <i class="fas fa-cart-plus"></i> 
+                            [[${product.stock == 0 ? 'Agotado' : 'Agregar al Carrito'}]]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button class="btn-close" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: S/ <span id="cartTotal">0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="proceedToCheckout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <script th:src="@{/js/shop.js}"></script>
+</body>
+</html>

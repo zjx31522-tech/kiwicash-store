@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - KIWICASH</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<!-- Incluir el JavaScript -->
+<script th:src="@{/js/auth.js}"></script>
+
+<!-- Incluir Font Awesome para íconos -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-kiwi-bird"></i> KIWICASH</h1>
+                <p>Crea tu cuenta gratuita</p>
+            </div>
+
+            <!-- Mensajes de éxito/error -->
+            <div th:if="${success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}"></span>
+            </div>
+            
+            <div th:if="${error}" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}"></span>
+            </div>
+
+            <form th:action="@{/auth/register}" th:object="${registerRequest}" method="post" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">
+                            <i class="fas fa-user"></i> Nombre
+                        </label>
+                        <input type="text" id="firstName" th:field="*{firstName}" required 
+                               placeholder="Tu nombre">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">
+                            <i class="fas fa-users"></i> Apellido
+                        </label>
+                        <input type="text" id="lastName" th:field="*{lastName}" required 
+                               placeholder="Tu apellido">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input type="email" id="email" th:field="*{email}" required 
+                           placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i> Teléfono
+                    </label>
+                    <input type="tel" id="phone" th:field="*{phone}" required 
+                           placeholder="+51 123 456 789">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <input type="password" id="password" th:field="*{password}" required 
+                           placeholder="Crea una contraseña segura">
+                    <small>Mínimo 6 caracteres</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+    <span class="btn-text">
+        <i class="fas fa-sign-in-alt"></i> Crear Cuenta
+    </span>
+</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>¿Ya tienes cuenta? 
+                    <a th:href="@{/auth/login}" class="auth-link">Inicia sesión aquí</a>
+                </p>
+                <p class="terms">
+                    Al registrarte, aceptas nuestros 
+                    <a href="#">Términos de Servicio</a> y 
+                    <a href="#">Política de Privacidad</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
